@@ -1,0 +1,105 @@
+/* Landing page. Shared colors and fonts come from style.css. */
+html{scroll-behavior:smooth}
+body{overflow-x:clip}
+main.home{max-width:none;margin:0;padding:0}
+.home h2{font-size:clamp(2rem,4.6vw,3.5rem);line-height:1.08;margin:0;color:var(--cream)}
+.rule{display:block;width:min(14rem,50vw);height:auto;margin:1.4rem 0 1.6rem;opacity:.9}
+.bar{position:fixed;z-index:20;top:0;right:0;display:flex;gap:.6rem;padding:max(1rem,env(safe-area-inset-top)) clamp(1rem,3vw,2rem) 1rem}
+.bar button,.bar summary{display:flex;align-items:center;gap:.55rem;min-height:2.75rem;padding:0 1rem;border:1px solid #efe4cc3d;border-radius:99rem;background:#0b0e1cb8;color:var(--cream);font:600 .95rem/1 -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer;list-style:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.bar summary::-webkit-details-marker{display:none}
+.bar button:hover,.bar summary:hover{border-color:var(--lamp)}
+:is(button,summary):focus-visible{outline:2px solid var(--lamp);outline-offset:3px}
+.bar details{position:relative}.bar details nav{position:absolute;right:0;top:3.2rem;display:grid;min-width:12rem;padding:.5rem;background:#10122a;border:1px solid #efe4cc2e;border-radius:.9rem;box-shadow:0 1rem 3rem #0009}
+.bar details a{padding:.55rem .8rem;border-radius:.5rem;text-decoration:none}.bar details a:hover{background:#ffffff12}
+.eq{display:flex;align-items:flex-end;gap:2px;height:14px}.eq i{width:3px;height:6px;background:var(--lamp);border-radius:1px}
+[aria-pressed=true] .eq i{animation:eq .9s ease-in-out infinite alternate}.eq i:nth-child(2){height:11px;animation-delay:-.4s!important}.eq i:nth-child(3){height:8px;animation-delay:-.7s!important}
+@keyframes eq{from{height:3px}to{height:14px}}
+
+/* 1. Title scene */
+.title{position:relative;height:100svh;min-height:38rem;max-height:75rem;overflow:hidden;background:#0a0d20;isolation:isolate}
+.title>*{position:absolute}
+.sky{inset:-4% 0 auto;width:100%;height:116%;object-fit:cover;object-position:36% 50%;transform:translateY(calc(var(--s,0)*14%))}
+.stage{--h:118svh;height:var(--h);aspect-ratio:1056/2200;top:2svh;right:clamp(1rem,11vw,16rem);transform:translateY(calc(var(--s,0)*-7%))}
+.stage img{position:absolute}.stage .t{inset:0;width:100%;height:100%}
+.glow{animation:flick 5s ease-in-out infinite alternate}.glow:nth-of-type(3){animation-duration:3.7s}.glow:nth-of-type(4){animation-duration:6.3s}
+@keyframes flick{0%,100%{opacity:1}35%{opacity:.82}55%{opacity:.97}72%{opacity:.74}}
+.moon{width:calc(118svh*.233);right:calc(clamp(1rem,11vw,16rem) + 118svh*.24);top:3svh;transform:translateY(calc(var(--s,0)*40%))}
+.fog{left:0;width:200%;background:url(mist.webp) repeat-x 0 50%/auto 100%;will-change:transform;animation:fog 90s linear infinite}
+.fog.a{bottom:-2%;height:30svh;opacity:.95}.fog.b{bottom:7%;height:22svh;opacity:.6;animation-duration:140s;animation-direction:reverse}.fog.c{bottom:-9%;height:34svh;animation-duration:60s}
+@keyframes fog{to{transform:translateX(-50%)}}
+#motes{inset:0;width:100%;height:100%;pointer-events:none}
+.fade{inset:auto 0 -1px;height:26%;background:linear-gradient(#0b0e1c00,var(--night))}
+.words{z-index:2;left:clamp(1.25rem,7vw,7rem);top:50%;width:min(31rem,46vw);transform:translateY(-50%)}
+.words::before{content:"";position:absolute;inset:-25% -30%;z-index:-1;background:radial-gradient(closest-side,#080a1ac9,#080a1a00)}
+.words h1{margin:0 0 2rem}.words h1 img{display:block;width:min(27rem,100%);height:auto;filter:drop-shadow(0 4px 24px #0008)}
+.words h1 span{display:block;margin-top:1rem;font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.2}
+.words p{margin:0 0 .75rem;font:400 clamp(1.08rem,1.5vw,1.3rem)/1.5 Fraunces,"PT Serif","Hiragino Mincho ProN","Songti TC","Songti SC",AppleMyungjo,Georgia,serif;text-shadow:0 1px 12px #000a;text-wrap:pretty}
+.soon{display:inline-block;text-wrap:balance;margin-top:1.4rem!important;padding:.85rem 1.3rem;border:1px solid var(--lamp);border-radius:99rem;background:#0b0e1c99;color:var(--lamp);font:600 1rem/1.3 -apple-system,BlinkMacSystemFont,sans-serif!important;text-shadow:none!important}
+
+/* 2. The climb */
+.open{max-width:52rem;margin:0 auto;padding:clamp(4rem,11vw,8rem) clamp(1.25rem,6vw,3rem);font:400 clamp(1.35rem,2.7vw,2rem)/1.45 Fraunces,"PT Serif","Hiragino Mincho ProN","Songti TC","Songti SC",AppleMyungjo,Georgia,serif;text-wrap:pretty}
+.climb{display:grid;grid-template-columns:minmax(0,34fr) minmax(0,66fr);max-width:86rem;margin:0 auto;padding:0 clamp(1.25rem,5vw,4rem)}
+.climb>h2{grid-column:2;max-width:13em}
+.col{grid-column:1;grid-row:1/span 2}
+.tw{position:sticky;top:3svh;height:94svh;aspect-ratio:1005/2242;margin:0 auto;-webkit-mask:linear-gradient(#000 86%,#0000);mask:linear-gradient(#000 86%,#0000)}
+.tw img{position:absolute}.tw .t{inset:0;width:100%;height:100%}.tw .w{opacity:0;transition:opacity 1.4s ease}.tw .w.on{opacity:1}
+.floors{grid-column:2;list-style:none;margin:0;padding:0}
+.floors li{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(1.5rem,3.5vw,3.5rem);align-items:center;min-height:92svh;padding:3rem 0}
+.arch{position:relative;aspect-ratio:3/4.3;border-radius:50% 50% .5rem .5rem/36% 36% .5rem .5rem;overflow:hidden;background:#05060d;box-shadow:0 0 0 1px #0b0e1c,0 0 0 .55rem #2a2740,0 0 0 calc(.55rem + 1px) #4a4468,0 0 5rem #eab25e00;transition:box-shadow 1.4s ease}
+.arch img{width:100%;height:112%;object-fit:cover;object-position:50% var(--y,50%);transform:translateY(calc(var(--p,0)*-10%));display:block}
+.on .arch{box-shadow:0 0 0 1px #0b0e1c,0 0 0 .55rem #3a3247,0 0 0 calc(.55rem + 1px) #8d6f4c,0 0 5rem #eab25e38}
+.floors b{display:block;font:300 clamp(4rem,9vw,7.5rem)/.9 Fraunces,Georgia,serif;color:var(--lamp);margin-bottom:1rem}
+.floors p{margin:0;font:400 clamp(1.3rem,2.1vw,1.75rem)/1.35 Fraunces,"PT Serif","Hiragino Mincho ProN","Songti TC","Songti SC",AppleMyungjo,Georgia,serif;text-wrap:balance}
+
+/* 3. The spell book */
+.magic{--c:#e9c46a;position:relative;padding:clamp(5rem,12vw,9rem) clamp(1rem,5vw,4rem);text-align:center;background:radial-gradient(60rem 40% at 50% 54%,color-mix(in srgb,var(--c) 20%,transparent),transparent 72%);transition:--c .6s}
+.magic .rule{margin-inline:auto}
+.magic>p{max-width:36em;margin:0 auto 3rem;color:#d4ccd8;font-size:1.12rem;text-wrap:pretty}
+.book{position:relative;width:min(58rem,100%);margin:0 auto;filter:drop-shadow(0 2rem 3rem #0009)}
+.spread{display:grid;grid-template-columns:1fr 1fr;color:#3a2a1c}
+.spread>div{display:grid;place-items:center;align-content:center;gap:1.1rem;aspect-ratio:.86;padding:9%;background:url(page.webp) center/100% 100%}
+.spread>div:first-child{transform:scaleX(-1)}.spread>div:first-child>*{transform:scaleX(-1)}
+.spread .d{width:100%;height:auto}
+.rune{display:block;width:var(--z,1.9rem);height:var(--z,1.9rem);background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.spread .rune{--z:clamp(4rem,11vw,8rem);color:#6b4a2a}
+.spread h3{margin:0;font:400 clamp(1.5rem,3.6vw,2.7rem)/1.1 Fraunces,"PT Serif","Hiragino Mincho ProN","Songti TC","Songti SC",AppleMyungjo,Georgia,serif}
+.js .spread[hidden]{display:none}.js .spread:not([hidden]){animation:page .55s ease-out}
+@keyframes page{from{opacity:0;transform:perspective(90rem) rotateY(-14deg)}}
+.runes{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(.6rem,2vw,1.5rem);margin-top:2.75rem}html:not(.js) .runes{display:none}
+.runes button{display:grid;justify-items:center;gap:.6rem;width:6.4rem;padding:0;border:0;background:none;color:var(--soft);font:600 .95rem/1.25 -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer}
+.runes button i{display:grid;place-items:center;width:4.6rem;height:4.6rem;border:2px solid var(--k);border-radius:50%;color:var(--k);background:#0b0e1c;transition:background .3s,color .3s,box-shadow .3s,transform .3s}
+.runes button:hover i{transform:translateY(-3px);box-shadow:0 0 1.6rem color-mix(in srgb,var(--k) 45%,transparent)}
+.runes [aria-selected=true]{color:var(--cream)}.runes [aria-selected=true] i{background:var(--k);color:#10122a;box-shadow:0 0 2.6rem color-mix(in srgb,var(--k) 65%,transparent)}
+
+/* 4. The ones before */
+.before{position:relative;display:flex;align-items:center;justify-content:flex-end;min-height:100svh;overflow:hidden;isolation:isolate}
+.before>picture img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.before::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(var(--night),#0b0e1c00 22%),linear-gradient(0deg,var(--night) 1%,#0b0e1c00 26%),linear-gradient(270deg,#0b0e1ceb 24%,#0b0e1c00 58%)}
+.before div{width:min(36rem,42vw);padding:4rem clamp(1.25rem,5vw,6rem) 4rem 0}
+.before p{margin:0;font-size:clamp(1.12rem,1.6vw,1.3rem);line-height:1.6;text-wrap:pretty}
+
+/* 5. Good to know, and the last look */
+.know{max-width:74rem;margin:0 auto;padding:clamp(4rem,9vw,7rem) clamp(1.25rem,6vw,4rem)}
+.know ul{columns:2;column-gap:4rem;margin:0;padding:0;list-style:none}
+.know li{break-inside:avoid;position:relative;padding:0 0 1.5rem 2rem;font-size:1.1rem}
+.know li::before{content:"";position:absolute;left:.2rem;top:.5em;width:.55rem;height:.55rem;border:1.5px solid var(--lamp);transform:rotate(45deg)}
+.last{position:relative;display:grid;place-items:center;align-content:center;min-height:80svh;padding:6rem 1.25rem;text-align:center;overflow:hidden;isolation:isolate}
+.last .sky{position:absolute;inset:0;height:100%;z-index:-2;transform:none;object-position:36% 60%}.last::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(var(--night),#0b0e1c40 30% 70%,var(--night))}
+.last .wm{width:min(20rem,70vw);height:auto}.last p{margin:2rem 0 .6rem;text-wrap:balance;font:400 clamp(1.2rem,2.2vw,1.6rem)/1.4 Fraunces,"PT Serif","Hiragino Mincho ProN","Songti TC","Songti SC",AppleMyungjo,Georgia,serif}
+
+.js .rise{opacity:0;transform:translateY(1.6rem);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}.js .rise.in{opacity:1;transform:none}
+
+@media(max-width:52rem){
+ .title{max-height:none}.stage{--h:55svh;top:4svh;right:auto;left:60%;margin-left:calc(55svh*-.2184)}
+ .moon{top:5svh;right:auto;left:0;width:21svh}
+ .fog.a{bottom:34svh;height:20svh}.fog.b{bottom:42svh;height:14svh}.fog.c{bottom:30svh;height:22svh}.sky{inset:-6% 0 auto}
+ .bar .tx{display:none}.bar button{padding:0;width:2.75rem;justify-content:center}.away .bar details{display:none}
+ .words{inset:auto 0 0;top:auto;width:auto;transform:none;padding:5rem 1.25rem 2.25rem;background:linear-gradient(#0b0e1c00,#0b0e1cb8 30%,var(--night) 85%)}.words::before{display:none}
+ .words h1{margin-bottom:1.1rem}.words h1 img{width:min(15rem,60vw)}.words h1 span{margin-top:.5rem}.words p{font-size:1.06rem;line-height:1.42;margin-bottom:.45rem}.soon{margin-top:.8rem!important;font-size:.95rem!important}
+ .climb{display:block}.col{display:none}
+ .floors li{grid-template-columns:1fr;gap:1.6rem;min-height:0;padding:2.75rem 0}.arch{width:min(25rem,100%);margin:0 auto}.floors li>div:last-child{display:flex;gap:1.1rem;align-items:center;max-width:25rem;margin:0 auto;width:100%}.floors b{font-size:3.6rem;margin:0;min-width:2.2rem}
+ .spread>div{padding:8%}.runes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem .5rem}.runes button{width:auto}
+ .know ul{columns:1}
+ .before{align-items:flex-end}.before div{width:auto;padding:0 1.25rem 4rem}.before::after{background:linear-gradient(var(--night),#0b0e1c00 18%),linear-gradient(0deg,var(--night) 26%,#0b0e1cd9 44%,#0b0e1c00 62%)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .rise{opacity:1;transform:none}}
