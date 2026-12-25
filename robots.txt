@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://komaromia.github.io/the-magicians-tower-site/sitemap.xml

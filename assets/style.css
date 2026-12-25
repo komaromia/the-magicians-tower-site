@@ -1,0 +1,27 @@
+@font-face{font-family:Fraunces;src:url(Fraunces-VF.ttf);font-weight:100 900;font-display:swap}
+:root{--night:#0b0e1c;--dusk:#1b1a38;--cream:#efe4cc;--soft:#b9b2c6;--lamp:#eab25e}
+*{box-sizing:border-box}html{color-scheme:dark}
+body{margin:0;background:var(--night);color:var(--cream);font:1.0625rem/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","PingFang TC","Apple SD Gothic Neo",sans-serif}
+:lang(zh-Hans){font-family:-apple-system,"PingFang SC",sans-serif}:lang(ja),:lang(zh-Hans),:lang(zh-Hant){line-break:strict}:lang(ko){word-break:keep-all}
+h1,h2,.hero p,.intro,figcaption{font-family:Fraunces,"PT Serif","Hiragino Mincho ProN","Songti TC","Songti SC",AppleMyungjo,Georgia,serif;font-weight:400}
+a{color:inherit;text-underline-offset:.2em}a:focus-visible{outline:2px solid var(--lamp);outline-offset:4px}
+.hero{min-height:min(100svh,58rem);display:flex;align-items:flex-end;background:linear-gradient(0deg,var(--night) 6%,#0b0e1ccc 38%,#0b0e1c00 72%),url(tower.jpg) center 22%/cover}
+.copy{width:min(40rem,100%);padding:2rem clamp(1.25rem,6vw,5rem) 3rem}
+.copy h1{margin:0 0 1.5rem}.copy h1 img{display:block;width:min(19rem,72vw);height:auto}
+.copy p{font-size:clamp(1.12rem,2.4vw,1.35rem);line-height:1.5;margin:0 0 .8rem}
+.copy .soon{font:600 1rem/1.4 -apple-system,BlinkMacSystemFont,sans-serif;color:var(--lamp);margin-top:1.75rem}
+main{max-width:74rem;margin:auto;padding:3.5rem clamp(1.25rem,6vw,5rem)}
+.intro{font-size:clamp(1.25rem,2.6vw,1.65rem);line-height:1.5;max-width:36em;margin:0 0 3.5rem;text-wrap:pretty}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.25rem 1.25rem}
+figure{margin:0}figure img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 62%;border-radius:6px}
+figcaption{padding-top:.7rem;font-size:1.1rem;line-height:1.35}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin:4.5rem 0 3.5rem}
+h2{font-size:1.6rem;line-height:1.25;margin:0 0 .75rem;text-wrap:balance}
+.facts{background:var(--dusk);border-radius:6px;padding:1.75rem 2rem}.facts ul{margin:0;padding:0 0 0 1.1rem}.facts li{margin:.45rem 0}.facts li::marker{color:var(--lamp)}
+.text{max-width:44rem}.text h1{font-size:2.4rem;line-height:1.15;margin:0 0 1.5rem}.text h2{font-size:1.25rem;margin:2.25rem 0 .4rem}.contact{margin-top:2.5rem}.date{color:var(--soft)}
+.text table{border-collapse:collapse;width:100%}.text td{padding:.5rem 1rem .5rem 0;vertical-align:top;border-bottom:1px solid #ffffff1c}.text td:first-child{color:var(--soft);width:9rem}
+.press-shots{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem}.press-shots img{width:100%;height:auto;display:block;border-radius:4px}
+mark{background:var(--lamp);color:var(--night);padding:0 .3em}
+footer{padding:2.5rem clamp(1.25rem,6vw,5rem) 3rem;color:var(--soft)}footer nav{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;max-width:64rem;margin:0 auto .9rem}footer a{padding:.3rem 0;text-decoration:none}footer a:hover{text-decoration:underline}.langs{font-size:.95rem}[aria-current]{color:var(--cream)}
+@media(max-width:44rem){.gallery{grid-template-columns:1fr 1fr;gap:1.5rem .75rem}.cols{grid-template-columns:1fr;gap:2.25rem}.press-shots{grid-template-columns:1fr 1fr}.facts{padding:1.25rem}}
+@media(min-width:60rem){.hero{background:linear-gradient(0deg,var(--night) 0,#0b0e1c00 30%),linear-gradient(90deg,#0b0e1cf2 12%,#0b0e1c00 58%),url(tower.jpg) center 31%/cover}}
