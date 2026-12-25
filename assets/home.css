@@ -55,19 +55,28 @@ main.home{max-width:none;margin:0;padding:0}
 .magic{--c:#e9c46a;position:relative;padding:clamp(5rem,12vw,9rem) clamp(1rem,5vw,4rem);text-align:center;background:radial-gradient(60rem 40% at 50% 54%,color-mix(in srgb,var(--c) 20%,transparent),transparent 72%);transition:--c .6s}
 .magic .rule{margin-inline:auto}
 .magic>p{max-width:36em;margin:0 auto 3rem;color:#d4ccd8;font-size:1.12rem;text-wrap:pretty}
-.book{position:relative;width:min(58rem,100%);margin:0 auto;filter:drop-shadow(0 2rem 3rem #0009)}
-.spread{display:grid;grid-template-columns:1fr 1fr;color:#3a2a1c}
-.spread>div{display:grid;place-items:center;align-content:center;gap:1.1rem;aspect-ratio:.86;padding:9%;background:url(page.webp) center/100% 100%}
-.spread>div:first-child{transform:scaleX(-1)}.spread>div:first-child>*{transform:scaleX(-1)}
-.spread .d{width:100%;height:auto}
+.book{position:relative;width:min(58rem,100%);margin:0 auto}
+.book::before{content:"";position:absolute;inset:4% 2.5% 1%;box-shadow:0 1.6rem 3.5rem .6rem #000b}
+.spread{position:relative;display:grid;grid-template-columns:1fr 1fr}
+.pg{position:relative;isolation:isolate;display:grid;place-items:center;align-content:center;gap:1.1rem;aspect-ratio:.86;padding:9%;box-sizing:border-box;color:#3a2a1c}
+.pg::before{content:"";position:absolute;inset:0;z-index:-1;background:url(page.webp) center/100% 100%}
+.pg.l::before{transform:scaleX(-1)}
+.pg .d{width:100%;height:auto}
 .rune{display:block;width:var(--z,1.9rem);height:var(--z,1.9rem);background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
-.spread .rune{--z:clamp(4rem,11vw,8rem);color:#6b4a2a}
-.spread h3{margin:0;font:400 clamp(1.5rem,3.6vw,2.7rem)/1.1 Fraunces,"PT Serif","Hiragino Mincho ProN","Songti TC","Songti SC",AppleMyungjo,Georgia,serif}
-.js .spread[hidden]{display:none}.js .spread:not([hidden]){animation:page .55s ease-out}
-@keyframes page{from{opacity:0;transform:perspective(90rem) rotateY(-14deg)}}
+.pg .rune{--z:clamp(4rem,11vw,8rem);color:#6b4a2a}
+.pg h3{margin:0;font:400 clamp(1.5rem,3.6vw,2.7rem)/1.1 Fraunces,"PT Serif","Hiragino Mincho ProN","Songti TC","Songti SC",AppleMyungjo,Georgia,serif}
+.js .spread[hidden]{display:none}
+/* a page turning: a copy of the two outer pages lies still while a sheet cut in strips bends over them (home.js) */
+.turn{position:absolute;inset:0;perspective:2400px;perspective-origin:50% 30%}
+.turn .pg{position:absolute;top:0;width:50%;height:100%;aspect-ratio:auto;padding:4.5%}.turn>.l{left:0}.turn>.r{left:50%}
+.shd{position:absolute;top:1.5%;bottom:2%;width:49%;opacity:0}.shd.a{left:50%;background:linear-gradient(90deg,#1a0e04,#1a0e0466 45%,#1a0e0400)}.shd.b{right:50%;background:linear-gradient(270deg,#1a0e04,#1a0e0466 45%,#1a0e0400)}
+.strip{position:absolute;top:0;height:100%;transform-origin:0 50%;transform-style:preserve-3d;will-change:transform}
+.side{position:absolute;inset:0 -.6px 0 0;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden}.side.k{transform:rotateY(180deg)}
+.side::after{content:"";position:absolute;inset:1% 0 1.5%;background:linear-gradient(90deg,rgb(26 14 4/var(--a,0)),rgb(26 14 4/var(--b,0)))}
 .runes{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(.6rem,2vw,1.5rem);margin-top:2.75rem}html:not(.js) .runes{display:none}
 .runes button{display:grid;justify-items:center;gap:.6rem;width:6.4rem;padding:0;border:0;background:none;color:var(--soft);font:600 .95rem/1.25 -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer}
 .runes button i{display:grid;place-items:center;width:4.6rem;height:4.6rem;border:2px solid var(--k);border-radius:50%;color:var(--k);background:#0b0e1c;transition:background .3s,color .3s,box-shadow .3s,transform .3s}
+.runes button:focus-visible{outline:none}.runes button:focus-visible i{outline:2px solid var(--cream);outline-offset:4px}
 .runes button:hover i{transform:translateY(-3px);box-shadow:0 0 1.6rem color-mix(in srgb,var(--k) 45%,transparent)}
 .runes [aria-selected=true]{color:var(--cream)}.runes [aria-selected=true] i{background:var(--k);color:#10122a;box-shadow:0 0 2.6rem color-mix(in srgb,var(--k) 65%,transparent)}
 
@@ -98,7 +107,7 @@ main.home{max-width:none;margin:0;padding:0}
  .words h1{margin-bottom:1.1rem}.words h1 img{width:min(15rem,60vw)}.words h1 span{margin-top:.5rem}.words p{font-size:1.06rem;line-height:1.42;margin-bottom:.45rem}.soon{margin-top:.8rem!important;font-size:.95rem!important}
  .climb{display:block}.col{display:none}
  .floors li{grid-template-columns:1fr;gap:1.6rem;min-height:0;padding:2.75rem 0}.arch{width:min(25rem,100%);margin:0 auto}.floors li>div:last-child{display:flex;gap:1.1rem;align-items:center;max-width:25rem;margin:0 auto;width:100%}.floors b{font-size:3.6rem;margin:0;min-width:2.2rem}
- .spread>div{padding:8%}.runes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem .5rem}.runes button{width:auto}
+ .runes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem .5rem}.runes button{width:auto}
  .know ul{columns:1}
  .before{align-items:flex-end}.before div{width:auto;padding:0 1.25rem 4rem}.before::after{background:linear-gradient(var(--night),#0b0e1c00 18%),linear-gradient(0deg,var(--night) 26%,#0b0e1cd9 44%,#0b0e1c00 62%)}
 }
